@@ -1,0 +1,183 @@
+\noindent Throughout, $d=4$ and $1$ gal $\equiv 1$ kg (no density given).
+
+\section{Question 1}
+
+\subsection{(i) The LPP}
+
+Variables: $x_1,x_2$ = amounts of $P_1,P_2$. Coefficients with $d=4$: $P_1$ uses $8$ of $k_1$, $3$ of $k_2$; $P_2$ uses $11$ of $k_1$, $1.5$ of $k_3$; stock is $71,30,9$. ``$P_1$ at least half of $P_2$'': $x_1\ge \tfrac12x_2\iff -2x_1+x_2\le0$.
+\begin{align*}
+\max\ z&=2x_1+4x_2\\
+\text{s.t. }\ 8x_1+11x_2&\le 71 &&(k_1)\\
+3x_1&\le 30 &&(k_2)\\
+1.5x_2&\le 9 &&(k_3)\\
+-2x_1+x_2&\le 0 &&(\text{ratio})\\
+x_1,x_2&\ge0
+\end{align*}
+
+\subsection{(ii) Is $(7,\,3d)=(7,12)$ possible?}
+
+Substitute in every constraint:
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+Constraint & LHS & Bound & \\
+\midrule
+$k_1$: $8(7)+11(12)$ & $188$ & $71$ & violated\\
+$k_2$: $3(7)$ & $21$ & $30$ & ok\\
+$k_3$: $1.5(12)$ & $18$ & $9$ & violated\\
+ratio: $-14+12$ & $-2$ & $0$ & ok\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Not possible}: $k_1$ and $k_3$ are exceeded. (Already $x_2\le 6$ from $k_3$, so $12$ is impossible.)
+
+\subsection{(iii) Maximum profit}
+
+\paragraph{Graphical check.} $k_2$ ($x_1\le 71/8<10$) and $k_3$ ($x_2\le 71/15<6$ on the region) are redundant. Vertices of the feasible region (Figure~\ref{fig:r}):
+\begin{center}\small
+\begin{tabular}{ccc}
+\toprule
+Vertex & Intersection & $z=2x_1+4x_2$\\
+\midrule
+$(0,0)$ & $x_1=x_2=0$ & $0$\\
+$(71/8,0)$ & $x_2=0,\ k_1$ & $71/4=17.75$\\
+$(71/30,71/15)$ & $x_2=2x_1,\ k_1$ ($30x_1=71$) & $71/3\approx23.67$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.6\textwidth]{figures/q1_feasible_region.pdf}
+\caption{Feasible region, infeasible plan $(7,12)$, optimal iso-profit line.}\label{fig:r}
+\end{figure}
+
+\paragraph{Simplex tableau.} Add slacks $s_1,\dots,s_4$ (basis $s_1..s_4$ is feasible, $b\ge0$). Row $z$ holds $z_j-c_j$; entering = most negative; leaving = min ratio.
+
+\begin{center}\small
+\textbf{T0}\quad
+\begin{tabular}{c|cccccc|c}
+ & $x_1$ & $x_2$ & $s_1$ & $s_2$ & $s_3$ & $s_4$ & RHS\\\hline
+$z$ & $-2$ & $-4$ & $0$ & $0$ & $0$ & $0$ & $0$\\\hline
+$s_1$ & $8$ & $11$ & $1$ & $0$ & $0$ & $0$ & $71$\\
+$s_2$ & $3$ & $0$ & $0$ & $1$ & $0$ & $0$ & $30$\\
+$s_3$ & $0$ & $3/2$ & $0$ & $0$ & $1$ & $0$ & $9$\\
+$s_4$ & $-2$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$
+\end{tabular}
+\end{center}
+$x_2$ enters. Ratios: $71/11,\ 9/1.5=6,\ 0/1=0$ $\Rightarrow$ $s_4$ leaves (degenerate pivot, $z$ unchanged).
+
+\begin{center}\small
+\textbf{T1}\quad
+\begin{tabular}{c|cccccc|c}
+ & $x_1$ & $x_2$ & $s_1$ & $s_2$ & $s_3$ & $s_4$ & RHS\\\hline
+$z$ & $-10$ & $0$ & $0$ & $0$ & $0$ & $4$ & $0$\\\hline
+$s_1$ & $30$ & $0$ & $1$ & $0$ & $0$ & $-11$ & $71$\\
+$s_2$ & $3$ & $0$ & $0$ & $1$ & $0$ & $0$ & $30$\\
+$s_3$ & $3$ & $0$ & $0$ & $0$ & $1$ & $-3/2$ & $9$\\
+$x_2$ & $-2$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$
+\end{tabular}
+\end{center}
+$x_1$ enters. Ratios: $71/30,\ 30/3=10,\ 9/3=3$ ($-2$ ignored) $\Rightarrow$ $s_1$ leaves, pivot $30$.
+
+\begin{center}\small
+\textbf{T2}\quad
+\begin{tabular}{c|cccccc|c}
+ & $x_1$ & $x_2$ & $s_1$ & $s_2$ & $s_3$ & $s_4$ & RHS\\\hline
+$z$ & $0$ & $0$ & $1/3$ & $0$ & $0$ & $1/3$ & $71/3$\\\hline
+$x_1$ & $1$ & $0$ & $1/30$ & $0$ & $0$ & $-11/30$ & $71/30$\\
+$s_2$ & $0$ & $0$ & $-1/10$ & $1$ & $0$ & $11/10$ & $229/10$\\
+$s_3$ & $0$ & $0$ & $-1/10$ & $0$ & $1$ & $-2/5$ & $19/10$\\
+$x_2$ & $0$ & $1$ & $1/15$ & $0$ & $0$ & $4/15$ & $71/15$
+\end{tabular}
+\end{center}
+All $z_j-c_j\ge0$ $\Rightarrow$ optimal. Check: dual $y=(\tfrac13,0,0,\tfrac13)$ gives $8/3-2/3=2$, $11/3+1/3=4$, $71\cdot\tfrac13=\tfrac{71}{3}=z^*$.
+
+\paragraph{Answer.}
+\[
+x_1^*=\tfrac{71}{30}\approx 2.37\text{ kg of }P_1,\qquad x_2^*=\tfrac{71}{15}\approx4.73\text{ kg of }P_2,\qquad z^*=\tfrac{71}{3}\approx 23.67 .
+\]
+$k_1$ and the ratio constraint are binding; $k_2,k_3$ keep $22.9$ and $1.9$ gal unused.
+
+\section{Question 2}
+
+\[
+\max f=4x_1+3x_2+x_3\quad\text{s.t.}\quad x_1+4x_2\le14,\ \ 3x_1+6x_2+4x_3\le48,\ \ x_2+x_3\le8,\ \ x\ge0 .
+\]
+
+\subsection{Tableau solution (exact arithmetic)}
+
+\begin{center}\small
+\textbf{T0}\quad
+\begin{tabular}{c|cccccc|c}
+ & $x_1$ & $x_2$ & $x_3$ & $s_1$ & $s_2$ & $s_3$ & RHS\\\hline
+$z$ & $-4$ & $-3$ & $-1$ & $0$ & $0$ & $0$ & $0$\\\hline
+$s_1$ & $1$ & $4$ & $0$ & $1$ & $0$ & $0$ & $14$\\
+$s_2$ & $3$ & $6$ & $4$ & $0$ & $1$ & $0$ & $48$\\
+$s_3$ & $0$ & $1$ & $1$ & $0$ & $0$ & $1$ & $8$
+\end{tabular}
+\end{center}
+$x_1$ enters. Ratios: $14/1=14,\ 48/3=16$ $\Rightarrow$ $s_1$ leaves.
+
+\begin{center}\small
+\textbf{T1}\quad
+\begin{tabular}{c|cccccc|c}
+ & $x_1$ & $x_2$ & $x_3$ & $s_1$ & $s_2$ & $s_3$ & RHS\\\hline
+$z$ & $0$ & $13$ & $-1$ & $4$ & $0$ & $0$ & $56$\\\hline
+$x_1$ & $1$ & $4$ & $0$ & $1$ & $0$ & $0$ & $14$\\
+$s_2$ & $0$ & $-6$ & $4$ & $-3$ & $1$ & $0$ & $6$\\
+$s_3$ & $0$ & $1$ & $1$ & $0$ & $0$ & $1$ & $8$
+\end{tabular}
+\end{center}
+$x_3$ enters. Ratios: $6/4=3/2,\ 8/1=8$ $\Rightarrow$ $s_2$ leaves, pivot $4$.
+
+\begin{center}\small
+\textbf{T2}\quad
+\begin{tabular}{c|cccccc|c}
+ & $x_1$ & $x_2$ & $x_3$ & $s_1$ & $s_2$ & $s_3$ & RHS\\\hline
+$z$ & $0$ & $23/2$ & $0$ & $13/4$ & $1/4$ & $0$ & $115/2$\\\hline
+$x_1$ & $1$ & $4$ & $0$ & $1$ & $0$ & $0$ & $14$\\
+$x_3$ & $0$ & $-3/2$ & $1$ & $-3/4$ & $1/4$ & $0$ & $3/2$\\
+$s_3$ & $0$ & $5/2$ & $0$ & $3/4$ & $-1/4$ & $1$ & $13/2$
+\end{tabular}
+\end{center}
+All $z_j-c_j\ge0$ (strictly for non-basic variables, so the optimum is unique):
+\[
+x^*=(14,\,0,\,\tfrac32),\qquad f^*=\tfrac{115}{2}=57.5 .
+\]
+Check: $y=(\tfrac{13}{4},\tfrac14,0)$ is dual feasible ($y_1+3y_2=4$, $4y_2=1$, $4y_1+6y_2=14.5\ge3$) and $b^\top y=14\cdot\tfrac{13}{4}+48\cdot\tfrac14=57.5$.
+
+\subsection{Two tableau implementations}
+
+{\raggedright
+\textbf{A.} TheAlgorithms/Python, \texttt{linear\_programming/simplex.py} (github.com/TheAlgorithms/Python): one NumPy \texttt{float64} array, objective row first, handles $\le,\ge,=$ via artificial variables.\par
+\textbf{B.} alirezaafzalaghaei/simplex, \texttt{simplex.py} (github.com/alirezaafzalaghaei/simplex): Bazaraa-style tableau printed at each iteration, exact \texttt{Rational} arithmetic, two-phase / Big-$M$, cycling and unboundedness detection.\par}
+
+\emph{Note:} the originals could not be run offline; the results below come from my Python re-implementations of both designs (\texttt{tableau\_float.py}, \texttt{tableau\_exact.py}), checked against SciPy/HiGHS.
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & A (float64) & B (exact) & HiGHS\\
+\midrule
+$x^*$ & $(14,0,1.5)$ & $(14,0,3/2)$ & $(14,0,1.5)$\\
+$f^*$ & $57.5$ & $115/2$ & $57.5$\\
+Pivots & $2$ & $2$ & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+ & A & B\\
+\midrule
+Arithmetic & binary floating point, tol.\ $10^{-9}$ & exact fractions\\
+Storage & dense array, $O(m(n+m))$ & dense fractions (growing size)\\
+Cost per pivot & $O(m(n+m))$, vectorised & same count, slower ops\\
+Speed ($n=m=80$) & $\approx 2$ ms & $\approx 190$ ms\\
+Output & dictionary, no tableaux & every tableau printed\\
+Best use & large / fast & hand checks, degenerate cases\\
+\bottomrule
+\end{tabular}
+\end{center}
+Same pivot sequence in both ($x_1$ in/$s_1$ out, $x_3$ in/$s_2$ out). Results coincide here because all entries are dyadic rationals (exact in binary).

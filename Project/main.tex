@@ -1,0 +1,47 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1.25in]{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}
+% --- additional packages required by the mathematical content of the body ---
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+
+\doublespacing
+\setlength{\parindent}{0.5in}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\setlength{\headheight}{48pt}
+\pagestyle{fancy}
+\fancyfoot{}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\fancyhead[L]{\includegraphics[height=1.5cm]{logos/yachay-tech-logo.jpg}}
+\fancyhead[R]{\includegraphics[height=1.5cm]{logos/ecmc-logo.jpg}}
+
+\begin{document}
+
+\begin{center}
+    \vspace*{0cm}
+    \vfill
+    {\Large \textbf{Quiz 2: Linear Programming Models and Simplex Tableau Implementations}\par}
+    \vspace{1.5cm}
+    Viteri Demian\\
+    Yachay Tech University -- School of Mathematical and Computational Sciences\\
+    Optimization Methods\\
+    Professor Zenaida Castillo\\
+    \today
+    \vfill
+\end{center}
+
+\newpage
+\fancyfoot[C]{\thepage}
+
+\input{body}
+
+\end{document}
